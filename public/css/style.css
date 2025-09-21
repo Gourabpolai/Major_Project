@@ -1,3 +1,83 @@
 body{
-    background-color: azure;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+.navbar{
+ 
+ background-color: white;
+ z-index: 1;
+}
+
+.fa-regular{
+    color: red;
+    font-size: 2rem;
+}
+.nav-link {
+    color: #222222 !important;
+}
+
+.f-info-link a{
+    text-decoration: none;
+    color: black;
+}
+.f-info-link a:hover{
+    text-decoration: underline;
+}
+
+.f-info{
+    height: 8rem;
+    display: flex;
+   justify-content: center;
+   flex-wrap: wrap;
+   background-color: rgba(245, 245, 245, 0.88);
+ 
+}
+
+.f-info-link,.f-info-social{
+    width: 100%;
+    text-align: center;
+}
+.f-info-social i:hover{
+    font-size:20px;
+   
+}
+.f-info-social{
+  opacity:.5
+}
+
+.card-container{
+    display: flex;
+    flex-wrap: wrap;
+   justify-content: space-evenly;
+}
+/* .card-container .card{
+    margin: 1rem;
+} */
+
+.card-img-top{
+    border-radius: 1rem !important;
+    object-fit: cover !important;
+}
+
+.card{
+    border: none !important;
+   margin-top: 1rem;
+}
+
+.card-body{
+    padding: 0% !important;
+}
+
+.title{
+    font-size: 1.2rem !important;
+}
+.card-link{
+    text-decoration: none;
+}
+
+/* .card:hover{
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+} */
+
+.image:hover{
+     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
 }

@@ -1,15 +1,28 @@
 <% layout("/layouts/boilerplate") %>
 <body>
-    <h2>All listening</h2>
-    <ul>
-    <%for(let listing of allListening) {%>
-    <li><a href="/listing/<%=listing.id%>"><%=listing.title%></a></li>
-<%}%>
+   
+    <div class="card-container">
+        <%for(let listing of allListening) {%> 
+    <a href="/listing/<%= listing.id %> " class="card-link">
+    <div class="card" style="width: 18rem;">
+       <img src="<%= listing.image.url %>" class="card-img-top image"  style="height: 20rem;" alt="...">
+     <div class="card-body">
+    <p class="card-text">
+    <b class="title"><%= listing.title %></b> <br>
+     <%= listing.price.toLocaleString("en-IN") %>/Night <br>
+     
+    </p>
+     </div>
+   </div>
+    </a>
+       <%}%>
 
-</ul>
- <form action="/listing/new" method="get">
-    <button>Create new Listing</button>
- </form>
+    </div>
+    
+
+       
+   
+ 
 </body>
 
 
