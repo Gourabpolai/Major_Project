@@ -4,11 +4,20 @@ const app = express();
 const mongoose = require("mongoose");
 const Listing = require("./models/listing");
 const path =require("path");
+const method_override = require("method-override");
+const ejsmate =  require("ejs-mate");
+
+
 let port = 8080;
 const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+
+
 app.set("view engine","ejs");
 app.set("views",path.join(__dirname,"views"));
 app.use(express.urlencoded({extended: true} ));
+app.use(method_override("_method"));
+app.engine("ejs",ejsmate);
+app.use(express.static(path.join(__dirname,"/public")));
 
 main().then((res) =>{
     console.log("connected to wanderlust");
@@ -46,7 +55,23 @@ app.post("/listing",async (req,res) => {
      res.redirect("/listing");
 });
 
+app.get("/listing/:id/edit",async (req,res)=>{
+       let {id} = req.params;
+    const listing =  await Listing.findById(id);
+    res.render("listing/edit.ejs",{listing});
+})
+app.put("/listing/:id",async (req,res)=>{
+    let {id} = req.params;
+    await Listing.findByIdAndUpdate(id,{...req.body.listing});
+    res.redirect(`/listing/${id}`);
+});
 
+app.delete("/listing/:id",async(req,res)=>{
+    let {id} = req.params;
+     let deletedlisting = await Listing.findByIdAndDelete(id);
+     console.log(deletedlisting);
+     res.redirect("/listing");
+})
 app.listen(port,(req,res) => {
     console.log("listening at 8080");
 });
