@@ -6,11 +6,10 @@
     <a href="/listing/<%= listing.id %> " class="card-link">
     <div class="card" style="width: 18rem;">
        <img src="<%= listing.image.url %>" class="card-img-top image"  style="height: 20rem;" alt="...">
-     <div class="card-body">
+     <div class="card-body index-card-body">
     <p class="card-text">
     <b class="title"><%= listing.title %></b> <br>
      <%= listing.price.toLocaleString("en-IN") %>/Night <br>
-     
     </p>
      </div>
    </div>

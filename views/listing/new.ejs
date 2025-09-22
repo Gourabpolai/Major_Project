@@ -1,19 +1,51 @@
 <% layout("/layouts/boilerplate") %>
 
 <body>
+  
+    <br><br>
+  
     <form action="/listing" method="post">
-        <input type="text" placeholder="enter title" name="listing[title]">
+          <div class="row offset-2">
+            <div class="col-8"> 
+           <h3 class="mb-3">Create New Listing</h3>
+
+        <div class="mb-3">  
+            <label for="title" class="form-label">Titel</label>
+            <input type="text" placeholder="enter title" name="listing[title]" class="form-control">
+        </div>
+        <div class="mb-3">
+             <label for="description" class="form-label">Description</label>
+             <textarea  placeholder="enter description" name="listing[description]" class="form-control"></textarea>
+        
+        </div>
+        <div class="mb-3">          
+              <label for="image" class="form-label">Image</label>
+             <input type="text" name="listing[image]" placeholder="enter url"  class="form-control">
+
+        </div>
+        <div class="row">
+             <div class="mb-3 col-md-4">      
+                  <label for="price" class="form-label">Price</label>
+             <input type="text" placeholder="enter price" name="listing[price]"  class="form-control">
+         
+        </div>
+        <div class="mb-3  col-md-8">
+             <label for="location" class="form-label">Location</label>
+             <input type="text" placeholder="enter location" name="listing[location]"  class="form-control">
+       
+        </div>
+        </div>
+       
+        <div class="mb-3">
+             <label for="country" class="form-label">Country</label>
+        <input type="text" placeholder="enter country" name="listing[country]"  class="form-control">
+      
+        </div>
+       
+        <button class="btn btn-dark btn-new">Add</button>
         <br><br>
-        <textarea  placeholder="enter deccripton" name="listing[description]"></textarea>
-         <br><br>
-        <input type="text" name="listing[image]" placeholder="enter url">
-         <br><br>
-        <input type="text" placeholder="enter price" name="listing[price]">
-         <br><br>
-        <input type="text" placeholder="enter location" name="listing[location]">
-         <br><br>
-        <input type="text" placeholder="enter country" name="listing[country]">
-         <br><br>
-        <button>Add</button>
-    </form>
+       </div>
+     </div>
+        
+     </form>
 </body>
