@@ -2,41 +2,41 @@
 
 <body>
   
-    <form method="post" action="/listing/<%= listing.id %>?_method=PUT">
+    <form method="post" action="/listing/<%= listing.id %>?_method=PUT" novalidate class="needs-validation">
  <div class="row offset-2">
             <div class="col-8"> 
             <h2 class="mb-3">Edit listing</h2>
 
         <div class="mb-3">  
             <label for="title" class="form-label">Titel</label>
-            <input type="text" placeholder="enter title" name="listing[title]" value="<%= listing.title %>" class="form-control">
+            <input required type="text" placeholder="enter title" name="listing[title]" value="<%= listing.title %>" class="form-control">
         </div>
         <div class="mb-3">
              <label for="description" class="form-label">Description</label>
-             <textarea  placeholder="enter description" name="listing[description]"  class="form-control"><%= listing.description %></textarea>
+             <textarea required  placeholder="enter description" name="listing[description]"  class="form-control"><%= listing.description %></textarea>
         
         </div>
         <div class="mb-3">          
               <label for="image" class="form-label">Image</label>
-             <input type="text" name="listing[image]" placeholder="enter url" value="<%= listing.image.url %>"  class="form-control">
+             <input required type="text" name="listing[image.url]" placeholder="enter url" value="<%= listing.image.url %>"  class="form-control">
 
         </div>
         <div class="row">
              <div class="mb-3 col-md-4">      
                   <label for="price" class="form-label">Price</label>
-             <input type="text" placeholder="enter price" value="<%= listing.price %>" name="listing[price]"  class="form-control">
+             <input required type="text" placeholder="enter price" value="<%= listing.price %>" name="listing[price]"  class="form-control">
          
         </div>
         <div class="mb-3  col-md-8">
              <label for="location" class="form-label">Location</label>
-             <input type="text" placeholder="enter location" value="<%= listing.location %>" name="listing[location]"  class="form-control">
+             <input required type="text" placeholder="enter location" value="<%= listing.location %>" name="listing[location]"  class="form-control">
        
         </div>
         </div>
        
         <div class="mb-3">
              <label for="country" class="form-label">Country</label>
-        <input type="text" placeholder="enter country" value="<%= listing.country %>" name="listing[country]"  class="form-control">
+        <input required type="text" placeholder="enter country" value="<%= listing.country %>" name="listing[country]"  class="form-control">
       
         </div>
        

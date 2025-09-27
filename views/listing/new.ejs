@@ -4,19 +4,22 @@
   
     <br><br>
   
-    <form action="/listing" method="post">
+    <form action="/listing" method="post" novalidate class="needs-validation">
           <div class="row offset-2">
             <div class="col-8"> 
            <h3 class="mb-3">Create New Listing</h3>
 
         <div class="mb-3">  
             <label for="title" class="form-label">Titel</label>
-            <input type="text" placeholder="enter title" name="listing[title]" class="form-control">
+            <input type="text" placeholder="enter title" name="listing[title]" class="form-control" required>
+            <div class="valid-feedback">Looks Goood</div>
+            <div class="invalid-feedback">Please enter a valid Title</div>
         </div>
         <div class="mb-3">
              <label for="description" class="form-label">Description</label>
-             <textarea  placeholder="enter description" name="listing[description]" class="form-control"></textarea>
-        
+             <textarea  placeholder="enter description" name="listing[description]" class="form-control" required></textarea>
+              <div class="valid-feedback">Looks Goood</div>
+            <div class="invalid-feedback">Please enter a Description</div>
         </div>
         <div class="mb-3">          
               <label for="image" class="form-label">Image</label>
@@ -26,20 +29,23 @@
         <div class="row">
              <div class="mb-3 col-md-4">      
                   <label for="price" class="form-label">Price</label>
-             <input type="text" placeholder="enter price" name="listing[price]"  class="form-control">
-         
+             <input type="text" placeholder="enter price" name="listing[price]"  class="form-control" required>
+              <div class="valid-feedback">Looks Goood</div>
+            <div class="invalid-feedback">Please enter a valid Price</div>
         </div>
         <div class="mb-3  col-md-8">
              <label for="location" class="form-label">Location</label>
-             <input type="text" placeholder="enter location" name="listing[location]"  class="form-control">
-       
+             <input type="text" placeholder="enter location" name="listing[location]"  class="form-control" required>
+              <div class="valid-feedback">Looks Goood</div>
+            <div class="invalid-feedback">Please enter a valid Location</div>
         </div>
         </div>
        
         <div class="mb-3">
              <label for="country" class="form-label">Country</label>
-        <input type="text" placeholder="enter country" name="listing[country]"  class="form-control">
-      
+        <input type="text" placeholder="enter country" name="listing[country]"  class="form-control" required>
+            <div class="valid-feedback">Looks Goood</div>
+            <div class="invalid-feedback">Please enter a valid Country</div>
         </div>
        
         <button class="btn btn-dark btn-new">Add</button>

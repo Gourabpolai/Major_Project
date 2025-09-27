@@ -6,6 +6,7 @@ const Listing = require("./models/listing");
 const path =require("path");
 const method_override = require("method-override");
 const ejsmate =  require("ejs-mate");
+const wrapAsync = require("./utils/wrapAsync.js")
 
 
 let port = 8080;
@@ -49,11 +50,14 @@ app.get("/listing/:id",async (req,res) => {
     res.render("listing/show.ejs",{listing});   
 });
 
-app.post("/listing",async (req,res) => {
-    let newlisting = new Listing(req.body.listing);
+app.post("/listing",wrapAsync(async (req,res,next) => {
+    
+          let newlisting = new Listing(req.body.listing);
      await  newlisting.save();
      res.redirect("/listing");
-});
+ 
+  
+}));
 
 app.get("/listing/:id/edit",async (req,res)=>{
        let {id} = req.params;
@@ -71,7 +75,11 @@ app.delete("/listing/:id",async(req,res)=>{
      let deletedlisting = await Listing.findByIdAndDelete(id);
      console.log(deletedlisting);
      res.redirect("/listing");
-})
+});
+
+app.use((err,req,res,next) =>{
+    res.send(`somethibng went wrong `);
+});
 app.listen(port,(req,res) => {
     console.log("listening at 8080");
 });
